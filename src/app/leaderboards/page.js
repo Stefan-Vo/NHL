@@ -30,14 +30,19 @@ export default function Leaderboards() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const res = await fetch('/api/nhl?stat=points');
-        const res2 = await fetch('/api/nhl?stat=goals')
-        if (!res.ok) throw new Error("Not found");
-        if (!res2.ok) throw new Error("Goals not found")
-        const json = await res.json();
-        const json2 = await res2.json();
-        setPoints(json.data);
-        setGoals(json2.data)
+        const [resPoints, resGoals] = await Promise.all([
+          fetch('/api/nhl?stat=points'),
+          fetch('/api/nhl?stat=goals')
+        ]);
+        if (!resPoints.ok) throw new Error("Points not found")
+        if (!resGoals.ok) throw new Error("Goals not found")
+
+        const [jsonPoints, jsonGoals] = await Promise.all([
+          resPoints.json(),
+          resGoals.json()
+        ]);
+        setPoints(jsonPoints.data)
+        setGoals(jsonGoals.data)
       } catch (error) {
         console.error("Error fetching:", error);
       } finally {
