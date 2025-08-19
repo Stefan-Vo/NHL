@@ -1,3 +1,7 @@
+## 🏒 NHL Stats Leaderboard
+
+A Next.js + Tailwind CSS web application that fetches and displays NHL player leaderboards (Points, Goals, and more) using the official NHL Stats API.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
 ## Getting Started
