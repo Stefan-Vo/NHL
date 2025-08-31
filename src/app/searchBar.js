@@ -30,7 +30,11 @@ export default function PlayerSpotlights() {
 
   return (
     <div>
-      <div className="flex items-center justify-center">
+      <div className="flex flex-col items-center justify-center">
+        <Image src="/hockeybacktest2.png"
+        alt="background"
+        width={400}
+        height={200}/>
         <div className="flex w-full max-w-md ">
           <input 
             type ="text" 
@@ -40,7 +44,7 @@ export default function PlayerSpotlights() {
             value = {inputValue} 
             onChange={(e) => setInputValue(e.target.value)}
           />
-          <button type = "button" className ="px-4 py-2 rounded-r-lg border-gray-300 bg-white border border-l-0 hover:bg-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-1 transition cursor-pointer" onClick={handleData}>
+          <button type = "button" className ="px-4 py-2 rounded-r-lg border-gray-300 bg-white border border-l-0 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-1 transition cursor-pointer" onClick={handleData}>
               <Image 
               src="/searchMag.png" 
               alt="Search"

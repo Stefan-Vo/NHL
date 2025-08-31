@@ -21,7 +21,7 @@ export default function Home() {
       <section> 
         <div className="flex flex-col justify-center items-center">
             <SearchBar/>
-            <PlayerSpotlights/>
+            {/* <PlayerSpotlights/> */}
         </div>
       </section>
     </div>
