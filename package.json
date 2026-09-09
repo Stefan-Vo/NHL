@@ -2,7 +2,6 @@
   "name": "nhl-api",
   "version": "0.1.0",
   "private": true,
-  "proxy": "http://localhost:3000",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,6 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@google/genai": "^2.21.0",
+    "framer-motion": "^13.2.0",
     "next": "15.3.3",
     "pg": "^8.16.3",
     "react": "^19.0.0",
