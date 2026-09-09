@@ -1,0 +1,78 @@
+Summary of Today's Changes (September 9)
+1. Project Structure Reorganization (Next.js best practices)
+Moved components out of src/app/ → src/components/ (PascalCase):
+dashboard.js → Dashboard.js
+searchBar.js → SearchBar.js
+ChatWidget.js → ChatWidget.js
+playerSpotlights.js → PlayerSpotlights.js
+Moved infrastructure code → src/lib/:
+db.js → src/lib/db.js
+siteMap.js already there
+Fixed broken route: src/app/userse/ → src/app/users/
+Removed dead imports and duplicate CSS imports (globals.css only in layout)
+Removed "proxy" from package.json (Create-React-App artifact)
+Updated all import paths to use @/ alias
+2. New NHL API Client Library (src/lib/nhl.js)
+Built a shared client for the NHL APIs:
+
+Hosts:
+api-web.nhle.com/v1 — stats, rosters, player landing pages
+search.d3.nhle.com/api/v1 — player name search
+Exports:
+findPlayersByName(query) — search + fetch + normalize
+getLeaders(stat, {group, limit}) — current-season leaderboard
+SKATER_STATS / GOALIE_STATS constants
+Normalizers: normalizePlayer(), normalizeLeader() — shield UI from NHL payload variations
+Smart filtering: drops zero-footprint namesakes (e.g., "Brian McDavid" who never played pro)
+3. Fixed Core Features
+src/app/api/nhl/route.js — rebuilt
+
+GET /api/nhl?stat=points&limit=10 → live leaderboard
+Validates stat, auto-detects skater vs goalie group
+Returns: { stat, group, data: [...NormalizedLeader] }
+POST /api/nhl { name } → player search
+Returns: { query, data: [...NormalizedPlayer] }
+src/app/leaderboards/page.js — updated
+
+Changed stat keys: savePct → savePctg, gaa → goalsAgainstAverage
+Consumes normalized shape: player.name, player.team.logo, player.value
+Proper formatting for goalie stats (save % as .921, GAA as 3.14)
+src/components/PlayerSpotlights.js — redesigned
+
+Redesigned ResultCard component for normalized search shape
+Added headshots, position chips, team logos
+Real stat row: GP / G / A / PTS
+Error handling: inactive players filtered, graceful no-matches state
+Full animations gated on prefers-reduced-motion
+4. Expanded Teams Page
+src/app/teams/page.js — 2 teams → all 32 NHL clubs (alphabetical list with correct tri-codes)
+
+5. Homepage Simplification
+src/app/page.js — now renders <PlayerSpotlights /> directly (the working search experience)
+
+6. Verification
+✅ Production build: next build passes (20/20 routes)
+✅ Dev server: running clean on http://localhost:3000
+✅ API endpoints tested:
+GET /api/nhl?stat=points → McDavid 138, Kucherov 130, MacKinnon 127
+GET /api/nhl?stat=savePctg → Wedgewood .921, Wallstedt .916
+POST /api/nhl {name:"crosby"} → Sidney Crosby + stats ✓
+All 7 pages (/, /leaderboards, /teams, /draft, /clips, /submit, /users) return 200
+Files Changed/Created
+New: src/lib/nhl.js (158 lines) — shared NHL API client
+Updated: src/app/api/nhl/route.js, src/app/leaderboards/page.js, src/components/PlayerSpotlights.js, src/app/teams/page.js, src/app/page.js
+Moved: 4 components + 1 lib file reorganized
+Removed: dead imports, duplicate CSS, hardcoded 2-team list
+What's Working Now
+✅ Player search — type a name, get results with current-season stats
+
+✅ Leaderboards — points, goals, assists (skaters); wins, save %, GAA (goalies)
+
+✅ Teams — all 32 clubs with roster + prospects tabs
+
+✅ Everything else — draft, clips, signup, users pages all intact
+
+Notes
+SearchBar.js is orphaned (homepage no longer uses it) — left in place if you want it elsewhere
+Nothing committed — all changes in working tree ready for review/commit
+No breaking changes to existing pages or API contracts
