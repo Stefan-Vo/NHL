@@ -15,6 +15,8 @@
 
 # next.js
 /.next/
+# NEXT_DIST_DIR builds (see next.config.mjs)
+/.next-*/
 /out/
 
 # production
@@ -32,9 +34,14 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# ...but the template is documentation, not a secret.
+!.env.example
 
 # vercel
 .vercel
+
+# highlight clipper output (uploaded videos + cut clips)
+/generated-clips/
 
 # typescript
 *.tsbuildinfo

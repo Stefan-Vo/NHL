@@ -1,0 +1,222 @@
+[
+ {
+  "id": 3,
+  "n": 114,
+  "p60": 2.6168186293284807,
+  "g60": 1.1135890175767427,
+  "toi": 17.854924149277085,
+  "age": 27.096491228070175,
+  "profile": [
+   {
+    "name": "shots/60",
+    "z": 1.0028774485945329
+   },
+   {
+    "name": "bursts20/60",
+    "z": 1.4117585440246192
+   },
+   {
+    "name": "distance/gp",
+    "z": 0.91390225405326
+   },
+   {
+    "name": "top speed",
+    "z": 1.5029081542948002
+   },
+   {
+    "name": "O-zone %",
+    "z": 0.6569441107776045
+   },
+   {
+    "name": "high-danger share",
+    "z": -0.43377381973295936
+   }
+  ],
+  "examples": [
+   "Connor McDavid",
+   "Nathan MacKinnon",
+   "Connor McDavid",
+   "Nathan MacKinnon",
+   "Leon Draisaitl",
+   "Leon Draisaitl",
+   "Connor McDavid",
+   "J.T. Miller"
+  ]
+ },
+ {
+  "id": 2,
+  "n": 291,
+  "p60": 2.5676998901976327,
+  "g60": 1.086071590369791,
+  "toi": 17.736006712646144,
+  "age": 28.893470790378007,
+  "profile": [
+   {
+    "name": "shots/60",
+    "z": 0.9144723827248126
+   },
+   {
+    "name": "bursts20/60",
+    "z": -0.37749411675305944
+   },
+   {
+    "name": "distance/gp",
+    "z": 0.7545662694981594
+   },
+   {
+    "name": "top speed",
+    "z": -0.15326439289269525
+   },
+   {
+    "name": "O-zone %",
+    "z": 0.7453487369685327
+   },
+   {
+    "name": "high-danger share",
+    "z": -0.711809745495581
+   }
+  ],
+  "examples": [
+   "Nikita Kucherov",
+   "Nikita Kucherov",
+   "Nikita Kucherov",
+   "Artemi Panarin",
+   "David Pastrnak",
+   "Macklin Celebrini",
+   "David Pastrnak",
+   "Alex Ovechkin"
+  ]
+ },
+ {
+  "id": 1,
+  "n": 279,
+  "p60": 2.0791259438132914,
+  "g60": 0.8945875613181467,
+  "toi": 16.268961822661677,
+  "age": 29.53405017921147,
+  "profile": [
+   {
+    "name": "shots/60",
+    "z": -0.13475298147313683
+   },
+   {
+    "name": "bursts20/60",
+    "z": -0.6242904788758497
+   },
+   {
+    "name": "distance/gp",
+    "z": 0.20083387451357174
+   },
+   {
+    "name": "top speed",
+    "z": -0.5174467169910202
+   },
+   {
+    "name": "O-zone %",
+    "z": 0.4799879439005286
+   },
+   {
+    "name": "high-danger share",
+    "z": 0.9676236903240609
+   }
+  ],
+  "examples": [
+   "Mark Stone",
+   "Mitch Marner",
+   "Dylan Strome",
+   "John Tavares",
+   "Jake Guentzel",
+   "Mark Stone",
+   "Robert Thomas",
+   "Wyatt Johnston"
+  ]
+ },
+ {
+  "id": 4,
+  "n": 278,
+  "p60": 1.3748058684809399,
+  "g60": 0.6067135229440394,
+  "toi": 12.866840433492984,
+  "age": 27.85611510791367,
+  "profile": [
+   {
+    "name": "shots/60",
+    "z": -0.583749951909418
+   },
+   {
+    "name": "bursts20/60",
+    "z": 0.9178360686477919
+   },
+   {
+    "name": "distance/gp",
+    "z": -0.7037734505073083
+   },
+   {
+    "name": "top speed",
+    "z": 0.7213841952003425
+   },
+   {
+    "name": "O-zone %",
+    "z": -0.8169107403499645
+   },
+   {
+    "name": "high-danger share",
+    "z": 0.08670018934801602
+   }
+  ],
+  "examples": [
+   "Aliaksei Protas",
+   "Marcus Johansson",
+   "Anthony Mantha",
+   "Connor McMichael",
+   "Alex Newhook",
+   "Ryan McLeod",
+   "Shane Wright",
+   "Ryan McLeod"
+  ]
+ },
+ {
+  "id": 0,
+  "n": 247,
+  "p60": 1.356904031814778,
+  "g60": 0.5626213149774877,
+  "toi": 13.001415347407955,
+  "age": 29.384615384615383,
+  "profile": [
+   {
+    "name": "shots/60",
+    "z": -0.7310158868456207
+   },
+   {
+    "name": "bursts20/60",
+    "z": -0.5347006863214055
+   },
+   {
+    "name": "distance/gp",
+    "z": -0.7455355187623077
+   },
+   {
+    "name": "top speed",
+    "z": -0.7405213096480201
+   },
+   {
+    "name": "O-zone %",
+    "z": -0.8040630024998174
+   },
+   {
+    "name": "high-danger share",
+    "z": -0.15175227064934768
+   }
+  ],
+  "examples": [
+   "Jamie Benn",
+   "Kaapo Kakko",
+   "Matias Maccelli",
+   "Nick Robertson",
+   "Mikael Granlund",
+   "Teuvo Teravainen",
+   "Casey Mittelstadt",
+   "Will Smith"
+  ]
+ }
+]

@@ -1,0 +1,6 @@
+{
+  "source": null,
+  "note": "Real cap hits keyed by NHL player id. Empty until imported with scripts/import-sim-contracts.js; players without an entry get a generated contract.",
+  "importedAt": null,
+  "players": {}
+}

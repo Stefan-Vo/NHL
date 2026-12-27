@@ -16,15 +16,33 @@ const SEARCH = 'https://search.d3.nhle.com/api/v1';
 export const SKATER_STATS = ['points', 'goals', 'assists'];
 export const GOALIE_STATS = ['wins', 'savePctg', 'goalsAgainstAverage', 'shutouts'];
 
-async function getJson(url, { revalidate = 300 } = {}) {
-  const res = await fetch(url, {
-    headers: { accept: 'application/json' },
-    next: { revalidate },
-  });
-  if (!res.ok) {
-    throw new Error(`NHL request failed (${res.status}): ${url}`);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * `retryOn429` defaults to 0 deliberately. The NHL limiter answers with a
+ * `Retry-After` of roughly 42 seconds, and sitting on that inside a page render
+ * would hang the request long past any sensible timeout — failing fast is
+ * better there, because callers fall back to the Postgres mirror. Bulk scripts
+ * have nobody waiting on them, so they pass a retry budget instead.
+ */
+async function getJson(url, { revalidate = 300, retryOn429 = 0 } = {}) {
+  for (let attempt = 0; ; attempt += 1) {
+    const res = await fetch(url, {
+      headers: { accept: 'application/json' },
+      next: { revalidate },
+    });
+
+    if (res.status === 429 && attempt < retryOn429) {
+      const wait = Number(res.headers.get('retry-after') ?? 45) * 1000;
+      console.warn(`  NHL 429 — waiting ${wait / 1000}s`);
+      await sleep(wait);
+      continue;
+    }
+    if (!res.ok) {
+      throw new Error(`NHL request failed (${res.status}): ${url}`);
+    }
+    return res.json();
   }
-  return res.json();
 }
 
 /** "20252026" -> "2025-26" */
@@ -51,8 +69,8 @@ export async function searchPlayers(query, { limit = 8 } = {}) {
 }
 
 /** Full player landing payload for one player id. */
-export function getPlayerLanding(playerId) {
-  return getJson(`${WEB}/player/${playerId}/landing`);
+export function getPlayerLanding(playerId, options) {
+  return getJson(`${WEB}/player/${playerId}/landing`, options);
 }
 
 /**
@@ -155,4 +173,30 @@ export async function getLeaders(stat, { group = 'skater', limit = 10 } = {}) {
   const json = await getJson(url);
   const rows = Array.isArray(json?.[stat]) ? json[stat] : [];
   return rows.map(normalizeLeader);
+}
+
+/**
+ * Format a raw database row into a normalized player season stat.
+ * Database stores past seasons; current season comes from landing page.
+ */
+export function normalizeDbPlayerStats(row) {
+  return {
+    season: seasonLabel(row.season),
+    gamesPlayed: row.games_played,
+    goals: row.goals,
+    assists: row.assists,
+    points: row.points,
+    plusMinus: row.plus_minus,
+    powerPlayGoals: row.power_play_goals,
+    powerPlayPoints: row.power_play_points,
+    shorthandedGoals: row.short_handed_goals,
+    shots: row.shots,
+  };
+}
+
+// Full 32-team standings. Cached like every other NHL call here (300s) —
+// standings move at most once per game night.
+export async function getStandings() {
+  const data = await getJson('https://api-web.nhle.com/v1/standings/now');
+  return data.standings ?? [];
 }

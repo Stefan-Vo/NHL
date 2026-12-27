@@ -2,19 +2,24 @@
   "name": "nhl-api",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "db:setup": "node scripts/setup-db.js",
+    "db:ingest": "node scripts/ingest-players.js"
   },
   "dependencies": {
     "@google/genai": "^2.21.0",
+    "@phosphor-icons/react": "^2.1.10",
     "framer-motion": "^13.2.0",
     "next": "15.3.3",
     "pg": "^8.16.3",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "recharts": "^2.10.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

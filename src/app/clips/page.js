@@ -8,44 +8,56 @@ const CUE_META = {
   roar: { label: 'Crowd surge', dot: 'bg-amber-500', text: 'text-amber-400', frame: 'from-amber-950/60 to-black/40' },
 };
 
-function MiniWave({ seed, cue }) {
-  const peakIdx = 11 + (seed % 4);
-  const bars = Array.from({ length: 24 }, (_, i) => {
-    if (i === peakIdx) return 100;
-    return 20 + Math.abs(Math.sin(seed + i * 0.7)) * 55;
-  });
-  return (
-    <div className="flex items-end gap-[1.5px] h-[20px] px-2.5 pt-1.5">
-      {bars.map((h, i) => (
-        <div
-          key={i}
-          className={`flex-1 rounded-[1px] ${i === peakIdx ? CUE_META[cue].dot : 'bg-white/[0.08]'}`}
-          style={{ height: `${h}%` }}
-        />
-      ))}
-    </div>
-  );
+function tsToSeconds(ts) {
+  const [m, s] = ts.split(':').map(Number);
+  return m * 60 + s;
 }
 
 function ClipCard({ clip, onSave, onDiscard, saved }) {
   const meta = CUE_META[clip.cue];
+  const [playing, setPlaying] = useState(false);
+
   return (
     <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl overflow-hidden">
-      <div className={`relative h-32 flex items-center justify-center bg-gradient-to-br ${meta.frame}`}>
-        <span className="absolute bottom-2 left-2 font-mono text-[10.5px] bg-black/50 px-1.5 py-0.5 rounded">
-          {clip.ts}
-        </span>
-        <span className="absolute bottom-2 right-2 font-mono text-[10.5px] bg-black/50 px-1.5 py-0.5 rounded">
-          {clip.dur}
-        </span>
-        <div className="w-10 h-10 rounded-full bg-black/40 border border-white/20 flex items-center justify-center">
-          <svg width="12" height="12" viewBox="0 0 24 24" className="fill-white ml-0.5">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </div>
-      </div>
+      {playing && clip.url ? (
+        <video
+          src={clip.url}
+          poster={clip.thumbnailUrl || undefined}
+          controls
+          autoPlay
+          onEnded={() => setPlaying(false)}
+          className="aspect-video w-full bg-black object-cover"
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setPlaying(true)}
+          disabled={!clip.url}
+          className={`relative aspect-video w-full flex items-center justify-center overflow-hidden disabled:cursor-not-allowed ${
+            clip.thumbnailUrl ? 'bg-black' : `bg-gradient-to-br ${meta.frame}`
+          }`}
+        >
+          {clip.thumbnailUrl && (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={clip.thumbnailUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+            </>
+          )}
+          <span className="absolute bottom-2 right-2 font-mono text-[10.5px] bg-black/50 px-1.5 py-0.5 rounded">
+            {clip.dur}
+          </span>
+          <div className="relative w-14 h-14 rounded-full bg-black/40 border border-white/20 flex items-center justify-center transition-colors hover:bg-black/60">
+            <svg width="18" height="18" viewBox="0 0 24 24" className="fill-white ml-0.5">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </div>
+        </button>
+      )}
 
-      <MiniWave seed={clip.id} cue={clip.cue} />
+      <div className="px-2.5 pt-2">
+        <span className="font-mono text-[11px] text-white/40">Captured at {clip.ts}</span>
+      </div>
 
       <div className="px-3 pb-3 pt-1">
         <div className="flex items-center gap-1.5 text-[12.5px] font-semibold mb-2.5">
@@ -82,6 +94,8 @@ export default function ClipsPage() {
   const [filter, setFilter] = useState('all');
   const [savedIds, setSavedIds] = useState(new Set());
   const [discardedIds, setDiscardedIds] = useState(new Set());
+  const [exporting, setExporting] = useState(false);
+  const [reelPreview, setReelPreview] = useState(null); // { url, blob } | null
   const fileInputRef = useRef(null);
   const abortRef = useRef(null);
 
@@ -131,6 +145,52 @@ export default function ClipsPage() {
   const handleSave = (id) => setSavedIds((prev) => new Set(prev).add(id));
   const handleDiscard = (id) => setDiscardedIds((prev) => new Set(prev).add(id));
 
+  const handleExport = async () => {
+    const selected = clips
+      .filter((c) => savedIds.has(c.id) && c.path)
+      .sort((a, b) => tsToSeconds(a.ts) - tsToSeconds(b.ts))
+      .map((c) => c.path);
+
+    if (selected.length === 0) return;
+
+    setExporting(true);
+    try {
+      const res = await fetch('/api/export-reel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ paths: selected }),
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.error || 'Export failed');
+      }
+
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      setReelPreview({ url, blob });
+    } catch (err) {
+      console.error('Reel export error:', err);
+      alert('Something went wrong exporting the reel. Try again.');
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const handleDownloadReel = () => {
+    if (!reelPreview) return;
+    const a = document.createElement('a');
+    a.href = reelPreview.url;
+    a.download = 'highlight-reel.mp4';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+
+  const closeReelPreview = () => {
+    if (reelPreview) URL.revokeObjectURL(reelPreview.url);
+    setReelPreview(null);
+  };
+
   const visibleClips = clips
     .filter((c) => !discardedIds.has(c.id))
     .filter((c) => filter === 'all' || c.cue === filter);
@@ -142,7 +202,7 @@ export default function ClipsPage() {
       <div className="max-w-6xl mx-auto px-6 py-10">
         <h1 className="text-2xl font-semibold mb-1">Clips</h1>
         <p className="text-white/50 text-sm mb-8">
-          Upload a full game recording and we&apos;ll pull out the highlight moments automatically.
+          Upload a full game recording and we&apos;ll pull out the highlight moments automatically. You will have an option to see the highlights before you download the file.
         </p>
 
         {stage !== 'results' && (
@@ -213,8 +273,10 @@ export default function ClipsPage() {
           <div>
             <div className="flex items-end justify-between flex-wrap gap-2 mb-1">
               <h2 className="text-lg font-semibold">{clips.length} highlights found</h2>
+              
               <span className="font-mono text-xs text-white/40">{fileName}</span>
             </div>
+            <p className="text-white/50 text-[13px] mb-3"> Select Clips you would like to save then click create highlight reel to combine the clips</p>
             <p className="text-white/50 text-[13px] mb-6">
               {counts.horn || 0} goal horns · {counts.whistle || 0} whistles · {counts.roar || 0} crowd surges
             </p>
@@ -238,19 +300,7 @@ export default function ClipsPage() {
               ))}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {visibleClips.map((clip) => (
-                <ClipCard
-                  key={clip.id}
-                  clip={clip}
-                  onSave={handleSave}
-                  onDiscard={handleDiscard}
-                  saved={savedIds.has(clip.id)}
-                />
-              ))}
-            </div>
-
-            <div className="mt-6 flex items-center justify-between flex-wrap gap-3 bg-white/[0.03] border border-white/[0.08] rounded-xl px-5 py-4">
+            <div className="mb-6 flex items-center justify-between flex-wrap gap-3 bg-white/[0.03] border border-white/[0.08] rounded-xl px-5 py-4">
               <span className="text-[13px] text-white/60">
                 <b className="text-white">{savedIds.size}</b> clips selected for the reel
               </span>
@@ -262,16 +312,74 @@ export default function ClipsPage() {
                   Upload another
                 </button>
                 <button
-                  onClick={() => alert(`Exporting ${savedIds.size} clips into a single highlight reel.`)}
-                  className="bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-full px-4 py-2 text-[13.5px] transition-colors"
+                  onClick={handleExport}
+                  disabled={savedIds.size === 0 || exporting}
+                  className="bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-full px-4 py-2 text-[13.5px] transition-colors disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Export highlight reel
+                  {exporting ? 'Exporting…' : 'Create Highlight reel'}
                 </button>
               </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+              {visibleClips.map((clip) => (
+                <ClipCard
+                  key={clip.id}
+                  clip={clip}
+                  onSave={handleSave}
+                  onDiscard={handleDiscard}
+                  saved={savedIds.has(clip.id)}
+                />
+              ))}
             </div>
           </div>
         )}
       </div>
+
+      {reelPreview && (
+        <div
+          onClick={closeReelPreview}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl rounded-2xl border border-white/[0.08] bg-[#0f1117] p-5"
+          >
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-base font-semibold">Highlight reel preview</h3>
+              <button
+                onClick={closeReelPreview}
+                aria-label="Close"
+                className="text-white/40 hover:text-white transition-colors text-lg leading-none"
+              >
+                ✕
+              </button>
+            </div>
+
+            <video
+              src={reelPreview.url}
+              controls
+              autoPlay
+              className="w-full rounded-lg bg-black aspect-video"
+            />
+
+            <div className="flex gap-2 mt-4">
+              <button
+                onClick={closeReelPreview}
+                className="flex-1 border border-white/[0.1] text-white/70 hover:text-white hover:border-white/20 rounded-full px-4 py-2 text-[13.5px] transition-colors"
+              >
+                Close
+              </button>
+              <button
+                onClick={handleDownloadReel}
+                className="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-full px-4 py-2 text-[13.5px] transition-colors"
+              >
+                Download
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

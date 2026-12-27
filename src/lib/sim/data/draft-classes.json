@@ -1,0 +1,189 @@
+{
+  "2027": {
+    "source": "Daily Faceoff, 2027 NHL Draft Rankings: top 32 (July 2, 2026); consistent with ESPN's 2027 watch list (August 20, 2026)",
+    "players": [
+      {
+        "n": "Landon DuPont",
+        "pos": "D",
+        "club": "University of Michigan (NCAA)",
+        "head": "/PlayerImages/prospects/landon-dupont.jpg"
+      },
+      {
+        "n": "Nazar Privalov",
+        "pos": "L",
+        "club": "Krasnaya Armiya Moskva (MHL)"
+      },
+      {
+        "n": "Alexis Joseph",
+        "pos": "C",
+        "club": "Saint John Sea Dogs (QMJHL)",
+        "head": "/PlayerImages/prospects/alexis-joseph.jpg"
+      },
+      {
+        "n": "Sergei Skvortsov",
+        "pos": "L",
+        "club": "Chaika Nizhny Novgorod (MHL)"
+      },
+      {
+        "n": "Carter Meyer",
+        "pos": "C",
+        "club": "USNTDP"
+      },
+      {
+        "n": "Sammy Nelson",
+        "pos": "C",
+        "club": "University of Notre Dame (NCAA)",
+        "head": "/PlayerImages/prospects/sammy-nelson.jpg"
+      },
+      {
+        "n": "Brock England",
+        "pos": "C",
+        "club": "Seattle Thunderbirds (WHL)",
+        "head": "/PlayerImages/prospects/brock-england.jpg"
+      },
+      {
+        "n": "Petr Tomek",
+        "pos": "C",
+        "club": "HC Energie Karlovy Vary (Czechia)"
+      },
+      {
+        "n": "Dima Zhilkin",
+        "pos": "C",
+        "club": "Saginaw Spirit (OHL)",
+        "head": "/PlayerImages/prospects/dima-zhilkin.jpg"
+      },
+      {
+        "n": "Jaxon Jacobson",
+        "pos": "C",
+        "club": "Brandon Wheat Kings (WHL)",
+        "head": "/PlayerImages/prospects/jaxon-jacobson.jpg"
+      },
+      {
+        "n": "Timothy Kazda",
+        "pos": "R",
+        "club": "Chicago Steel (USHL)",
+        "head": "/PlayerImages/prospects/timothy-kazda.jpg"
+      },
+      {
+        "n": "Luca Santala",
+        "pos": "R",
+        "club": "Kiekko-Espoo U20 (Finland)",
+        "head": "/PlayerImages/prospects/luca-santala.jpg"
+      },
+      {
+        "n": "Max Calce",
+        "pos": "C",
+        "club": "Adler Mannheim (DEL)"
+      },
+      {
+        "n": "Jonah Neuenschwander",
+        "pos": "C",
+        "club": "EHC Biel-Bienne (NL)"
+      },
+      {
+        "n": "Milan Sundström",
+        "pos": "C",
+        "club": "MoDo U20 (Sweden)"
+      },
+      {
+        "n": "Brock Cripps",
+        "pos": "D",
+        "club": "Prince Albert Raiders (WHL)",
+        "head": "/PlayerImages/prospects/brock-cripps.jpg"
+      },
+      {
+        "n": "Yevgeni Yakunin",
+        "pos": "C",
+        "club": "MHK Spartak Moskva (MHL)"
+      },
+      {
+        "n": "Andrei Pustovoy",
+        "pos": "R",
+        "club": "Loko Yaroslavl (MHL)"
+      },
+      {
+        "n": "Levi Harper",
+        "pos": "D",
+        "club": "Saginaw Spirit (OHL)",
+        "head": "/PlayerImages/prospects/levi-harper.jpg"
+      },
+      {
+        "n": "Boston Tait",
+        "pos": "D",
+        "club": "Wenatchee Wild (WHL)",
+        "head": "/PlayerImages/prospects/boston-tait.jpg"
+      },
+      {
+        "n": "Bosse Meijer",
+        "pos": "C",
+        "club": "Frölunda U20 (Sweden)"
+      },
+      {
+        "n": "Diego Gutiérrez",
+        "pos": "D",
+        "club": "USNTDP",
+        "head": "/PlayerImages/prospects/diego-gutierrez.jpg"
+      },
+      {
+        "n": "Vladimir Shtyrkhunov",
+        "pos": "D",
+        "club": "Krasnaya Armiya Moskva (MHL)"
+      },
+      {
+        "n": "Nolan Fitzhenry",
+        "pos": "C",
+        "club": "USNTDP",
+        "head": "/PlayerImages/prospects/nolan-fitzhenry.jpg"
+      },
+      {
+        "n": "Rocco Pelosi",
+        "pos": "C",
+        "club": "USNTDP",
+        "head": "/PlayerImages/prospects/rocco-pelosi.jpg"
+      },
+      {
+        "n": "Ryerson Edgar",
+        "pos": "C",
+        "club": "Niagara IceDogs (OHL)",
+        "head": "/PlayerImages/prospects/ryerson-edgar.jpg"
+      },
+      {
+        "n": "Jamie Glance",
+        "pos": "R",
+        "club": null,
+        "head": "/PlayerImages/prospects/jamie-glance.jpg"
+      },
+      {
+        "n": "Noah Davidson",
+        "pos": "C",
+        "club": "Medicine Hat Tigers (WHL)",
+        "head": "/PlayerImages/prospects/noah-davidson.jpg"
+      },
+      {
+        "n": "James Scantlebury",
+        "pos": "C",
+        "club": "Québec Remparts (QMJHL)",
+        "head": "/PlayerImages/prospects/james-scantlebury.jpg"
+      },
+      {
+        "n": "Kohyn Eshkawkogan",
+        "pos": "D",
+        "club": "Ottawa 67's (OHL)",
+        "head": "/PlayerImages/prospects/kohyn-eshkawkogan.jpg"
+      },
+      {
+        "n": "Shaeffer Gordon-Carroll",
+        "pos": "R",
+        "club": "Medicine Hat Tigers (WHL)",
+        "head": "/PlayerImages/prospects/shaeffer-gordon-carroll.jpg"
+      },
+      {
+        "n": "Douglas Johnsson",
+        "pos": "D",
+        "club": "Skellefteå AIK U20 (Sweden)"
+      }
+    ],
+    "headshots": "Photos in public/PlayerImages/prospects/, downloaded from the WHL, OHL, QMJHL and USHL player pages (HockeyTech / assets.leaguestat.com), September 2026."
+  },
+  "note": "Real projected draft classes, by draft year. When the simulator generates a draft for one of these years, the top of the class is these players in this order; the rest is generated. Positions: C, L (LW), R (RW), D. Refresh as rankings change. Optional \"head\" per player: an image URL or a path under public/ (e.g. \"/PlayerImages/prospects/dupont.png\"); players without one get a default silhouette."
+}
